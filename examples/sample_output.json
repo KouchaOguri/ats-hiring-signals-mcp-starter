@@ -1,0 +1,61 @@
+{
+  "job_example": {
+    "recordType": "job",
+    "ats": "greenhouse",
+    "company": "Discord",
+    "companyToken": "discord",
+    "jobId": "8942144002",
+    "title": "Data Engineer",
+    "department": "D3",
+    "team": "Data Science & Engineering",
+    "locations": ["San Francisco Bay Area"],
+    "isRemote": false,
+    "workplaceType": "unspecified",
+    "employmentType": null,
+    "postedAt": "2026-11-26T01:13:44Z",
+    "updatedAt": "2026-11-26T01:13:44Z",
+    "salary": {
+      "min": 160000.0,
+      "max": 200000.0,
+      "currency": "USD",
+      "interval": "year",
+      "source": "greenhouse_pay_input_ranges"
+    },
+    "applyUrl": "https://job-boards.greenhouse.io/discord/jobs/8942144002",
+    "jobUrl": "https://job-boards.greenhouse.io/discord/jobs/8942144002",
+    "descriptionOmittedCompliance": true,
+    "isNew": true,
+    "firstSeenAt": "2026-11-28T06:05:47Z"
+  },
+  "company_signal_example": {
+    "recordType": "company_signal",
+    "ats": "greenhouse",
+    "company": "Discord",
+    "companyToken": "discord",
+    "openRoles": 30,
+    "newLast7d": 3,
+    "newSinceLastRun": 30,
+    "byDepartment": {
+      "D3": 18,
+      "DBO": 4,
+      "Legal & Safety": 4,
+      "FBO": 2,
+      "Product": 1,
+      "People ": 1
+    },
+    "remoteShare": 0.3667,
+    "seniorityMix": {
+      "exec": 1,
+      "senior": 22,
+      "mid": 0,
+      "entry": 1,
+      "intern": 0,
+      "unspecified": 6
+    },
+    "salaryPublishedCount": 29,
+    "medianSalaryByCurrency": {
+      "USD": 247500.0
+    },
+    "scannedAtUtc": "2026-11-28T06:05:47Z"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Weekly ATS Hiring Signals Delta (Greenhouse, Lever & Ashby)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [1],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Every Monday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/hachimi~ats-hiring-signal-feed/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\"discord\", \"zoox\", \"zapier\"],\n  \"mode\": \"new_since_last_run\",\n  \"outputType\": \"both\",\n  \"includeDescription\": false,\n  \"includeSalary\": true,\n  \"deltaStoreName\": \"n8n-weekly-revops-watchlist\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-ats-2",
+      "name": "Fetch ATS Hiring Signals (Delta)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-signal",
+              "leftValue": "={{ $json.recordType }}",
+              "rightValue": "company_signal",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-signals-3",
+      "name": "Keep Company Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"Hiring signal: *\" + $json.company + \"* (\" + $json.ats + \") — \" + $json.openRoles + \" open roles, \" + $json.newSinceLastRun + \" new since last run, \" + Math.round(($json.remoteShare || 0) * 100) + \"% remote.\"\n}"
+      },
+      "id": "slack-notify-4",
+      "name": "Post to Slack Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Every Monday 09:00": {
+      "main": [[{ "node": "Fetch ATS Hiring Signals (Delta)", "type": "main", "index": 0 }]]
+    },
+    "Fetch ATS Hiring Signals (Delta)": {
+      "main": [[{ "node": "Keep Company Signals", "type": "main", "index": 0 }]]
+    },
+    "Keep Company Signals": {
+      "main": [[{ "node": "Post to Slack Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

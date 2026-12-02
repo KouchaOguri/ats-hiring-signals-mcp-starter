@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "apify-ats-hiring-signals": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?tools=actors%2Cdocs%2Chachimi%2Fats-hiring-signal-feed",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}
